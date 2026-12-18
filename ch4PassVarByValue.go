@@ -25,3 +25,27 @@ func main(){
  fmt.Println(monthlyBillIncrease(2, 15, 10)) // prints - 10
  fmt.Println(monthlyBillIncrease(5, 20, 20)) // prints - 0 
 }
+
+// pass by value where the data been duplicates into brand new seperate-box in memory...
+// VERIFICATION BY OURSELVES:::
+// in GO putting & in front of any variable prints ints memory loaction address RAM
+
+package main
+
+import "fmt"
+
+func main(){
+  x := 5
+  fmt.Printf("In main Before:  value = %d,   address = %p\n", x, &x)  // value = 5,   address = 0xc000018098
+
+  increment(x)
+
+  fmt.Printf("In main After:   value = %d,   address = %p\n", x, &x)  // value = 6,   address  =0xc00000180b0
+}
+
+func increment(x int) {
+  x++
+  fmt.Printf("Inside increment:   value = %d,  address = %p\n", x, &x)  // value = 5,   address = 0xc000018098
+}
+
+// variable is x but still both been living in memeory at seperate places.
