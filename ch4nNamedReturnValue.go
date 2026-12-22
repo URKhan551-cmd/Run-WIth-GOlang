@@ -27,3 +27,11 @@ func yearsUntilEvents(age int) (yearsUntilAdult, yearsUntilDrinking, yearsUntilC
 	// Naked return: automatically returns yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental
 	return
 }
+
+func main() {
+	adult, drinking, rental := yearsUntilEvents(19)
+	fmt.Printf("Adult: %d, Drinking: %d, Car Rental: %d\n", adult, drinking, rental)
+	// Output: Adult: 0, Drinking: 2, Car Rental: 6
+}
+
+
