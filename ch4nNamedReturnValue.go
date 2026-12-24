@@ -38,3 +38,24 @@ func main() {
 // • Automatic Zero-Value Initialization: Writing (yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental int) in the signature acts identically to putting var yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental int at line 1 of the function body—each starts at 0.
 // • Use = Instead of :=: Because those variables already exist from the signature, assign to them using = (yearsUntilAdult = 18 - age). Using := would trigger a compiler error (no new variables on left side of :=).
 // • How Naked Returns Work: When Go hits return with no arguments, it grabs whatever values are currently stored in those named return variables and sends them back in the exact order listed in the signature.
+
+// This lesson separates named return values from naked returns—teaching you that naming your return types is almost always a win for readability, while omitting return values with a bare return should be used sparingly.
+
+// 1. The Core Distinction: Naming vs. Naked Returns
+
+// Many beginners assume that if we name our return values in the signature, we must use a bare return at the end. Look closely at 
+	// the first calculator example in our lesson—it actually combines named returns with explicit returns:
+// go
+func calculator(a, b int) (mul, div int, err error) {
+    if b == 0 {
+        return 0, 0, errors.New("can't divide by zero") // Explicit return!
+    }
+    mul = a * b
+    div = a / b
+    return mul, div, nil // Explicit return!
+}
+// Use code with caution.
+// • Named Return Values = Putting labels (mul, div int, err error) in the function header so readers know what each return slot means.
+// • Naked Return = Writing return by itself with nothing after it.
+
+
