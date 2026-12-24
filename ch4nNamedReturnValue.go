@@ -58,4 +58,24 @@ func calculator(a, b int) (mul, div int, err error) {
 // • Named Return Values = Putting labels (mul, div int, err error) in the function header so readers know what each return slot means.
 // • Naked Return = Writing return by itself with nothing after it.
 
+//'When a function returns multiple values of the same type—like (int, int, error)—the caller has no way to tell which int comes first without reading the function body or external docs:
+//'• Does (int, int) return (quotient, remainder) or (remainder, quotient)?
+// • Does (string, string) return (firstName, lastName) or (email, username)?
+// Adding names (mul, div int, err error) turns the function signature itself into built-in documentation. In your code editor (like VS Code), hovering over calculator(...) immediately shows those parameter names in the tooltip.
 
+
+// Why "Less Code" Can Become a Readability Trap
+
+// we could rewrite calculator using a naked return like this:
+
+func calculator2(a, b int) (mul, div int, err error) {
+    if b == 0 {
+        err = errors.New("can't divide by zero")
+        return // Naked return: sends back 0, 0, err
+    }
+    mul = a * b
+    div = a / b
+    return // Naked return: sends back mul, div, nil
+}
+
+// Notice why the lesson warns "though we probably should [write all return values]":
