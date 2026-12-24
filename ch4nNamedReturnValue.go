@@ -79,3 +79,11 @@ func calculator2(a, b int) (mul, div int, err error) {
 }
 
 // Notice why the lesson warns "though we probably should [write all return values]":
+
+// • Cognitive Load: With a naked return, your brain has to keep a mental 
+// scoreboard of what values mul, div, and err currently hold at every exit point.
+// • Explicit Returns Are Crystal Clear: Writing return mul, div, nil takes two extra 
+// seconds to type, removes all guesswork for anyone reading the line later, and prevents accidental bugs if someone adds extra logic between setting a variable and hitting return
+
+
+
