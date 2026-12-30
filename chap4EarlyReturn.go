@@ -121,3 +121,26 @@ func processFile(filename string) error {
 	fmt.Println("Processed bytes:", n)
 	return nil
 }
+
+
+
+// Early Return with Named Return Values
+
+// If a function uses named return values, you can combine explicit values or naked returns with early exits—though explicit returns are generally clearer in longer functions.
+
+func divide(a, b float64) (result float64, err error) {
+	if b == 0 {
+		return 0, errors.New("cannot divide by zero") // Explicit early return
+	}
+
+	result = a / b
+	return result, nil
+}
+
+
+
+// Why Go Favors Early Returns
+
+// • Reduces cognitive load: You don't have to keep track of multiple open if conditions in your head while reading down the function.
+// • Aligns the happy path: Reading down the left margin shows the normal flow of the program, while indented blocks handle edge cases and errors.
+// • Eliminates else blocks: Keeping code flat makes refactoring and adding new validation rules much easier.
