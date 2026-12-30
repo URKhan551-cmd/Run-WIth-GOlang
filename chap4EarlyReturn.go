@@ -23,3 +23,22 @@ func registerUser(username, email string, age int) error {
 		return errors.New("username is required")
 	}
 }
+
+
+// With Early Return (Flat & Readable):
+
+func registerUser(username, email string, age int) error {
+	if username == "" {
+		return errors.New("username is required")
+	}
+	if email == "" {
+		return errors.New("email is required")
+	}
+	if age < 18 {
+		return errors.New("must be 18 or older")
+	}
+
+	// Happy path stays cleanly at the left margin
+	fmt.Println("User registered:", username)
+	return nil
+}
