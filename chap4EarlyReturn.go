@@ -61,3 +61,16 @@ func readUserConfig(filePath string) (string, error) {
 	return string(data), nil
 }
 
+
+
+// Early Return Inside Loops (Searching / Short-Circuiting)
+// When searching for an item or validating a list, returning early stops unnecessary iterations as soon as the answer is known.
+
+func containsAdmin(roles []string) bool {
+	for _, role := range roles {
+		if role == "admin" {
+			return true // Found what we need; no need to check the rest of the slice
+		}
+	}
+	return false
+}
