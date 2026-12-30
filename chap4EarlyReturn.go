@@ -42,3 +42,22 @@ func registerUser(username, email string, age int) error {
 	fmt.Println("User registered:", username)
 	return nil
 }
+
+
+// 2. Idiomatic Error Handling (if err != nil)
+
+// Go does not use try/catch exceptions. Instead, functions return an error value, and you check and return immediately after each step.
+
+func readUserConfig(filePath string) (string, error) {
+	data, err := os.ReadFile(filePath)
+	if err != nil {
+		return "", fmt.Errorf("failed to read file: %w", err) // Early return
+	}
+
+	if len(data) == 0 {
+		return "", errors.New("config file is empty") // Early return
+	}
+
+	return string(data), nil
+}
+
