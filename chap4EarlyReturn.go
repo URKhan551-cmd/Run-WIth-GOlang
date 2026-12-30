@@ -95,3 +95,29 @@ userID := r.URL.Query().Get("id")
 
 	fmt.Fprintf(w, "Showing profile for user %s", userID)
 }
+
+
+
+// Early Return with defer (Resource Cleanup)
+
+// Early returns work seamlessly with Go's defer statement. Even if a function exits early on line 4, any defer registered before that point will still execute to clean up resources like open files or database locks.
+
+func processFile(filename string) error {
+	file, err := os.Open(filename)
+	if err != nil {
+		return err
+	}
+	defer file.Close() // Guaranteed to run on ANY return below
+
+	buf := make([]byte, 100)
+	n, err := file.Read(buf)
+	if err != nil {
+		return err // file.Close() still runs automatically!
+	}
+
+	if n == 0 {
+		return errors.New("nothing to process") // file.Close() still runs!
+	}
+	fmt.Println("Processed bytes:", n)
+	return nil
+}
