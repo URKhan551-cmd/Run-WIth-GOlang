@@ -74,3 +74,24 @@ func containsAdmin(roles []string) bool {
 	}
 	return false
 }
+
+
+
+// HTTP Handlers (Preventing Execution After Response)
+
+// In Go web servers (net/http), writing an error response with http.Error does not stop the function from running. You must follow it with a bare return so the handler doesn't keep executing and overwrite the response.
+
+func profileHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return // Crucial: stops execution here
+	}
+
+userID := r.URL.Query().Get("id")
+	if userID == "" {
+		http.Error(w, "Missing user ID", http.StatusBadRequest)
+		return // Crucial: stops execution here
+	}
+
+	fmt.Fprintf(w, "Showing profile for user %s", userID)
+}
