@@ -144,3 +144,8 @@ func divide(a, b float64) (result float64, err error) {
 // • Reduces cognitive load: You don't have to keep track of multiple open if conditions in your head while reading down the function.
 // • Aligns the happy path: Reading down the left margin shows the normal flow of the program, while indented blocks handle edge cases and errors.
 // • Eliminates else blocks: Keeping code flat makes refactoring and adding new validation rules much easier.
+
+
+// With early return, you stand at the door and say:
+// "If you don't meet this condition, leave now. If you pass all the doors, you're in the right place to do the work."
+// That is why idiomatic Go code often looks like a list of guards at the top, followed by one clean block of logic at the bottom.
