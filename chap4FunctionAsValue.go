@@ -61,3 +61,39 @@ func main() {
     })
     fmt.Println(max) // 9
 }
+
+
+// Closures: Functions That Remember
+// A closure is an anonymous function that captures variables from around it:
+func makeAdder(n int) func(int) int {
+    return func(x int) int {
+        return x + n
+    }
+}
+
+func main() {
+    add5 := makeAdder(5)
+    add10 := makeAdder(10)
+
+    fmt.Println(add5(3))  // 8
+    fmt.Println(add10(3)) // 13
+}
+
+// makeAdder is a higher-order function in the other direction: it returns a function. Each returned function remembers its own n.
+
+// A more practical example — a counter:
+
+func makeCounter() func() int {
+    count := 0
+    return func() int {
+        count++
+        return count
+    }
+}
+
+func main() {
+    counter := makeCounter()
+    fmt.Println(counter()) // 1
+    fmt.Println(counter()) // 2
+    fmt.Println(counter()) // 3
+}
