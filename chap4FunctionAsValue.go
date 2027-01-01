@@ -114,5 +114,29 @@ func main() {
     fmt.Println(result) // 42
 }
 
+// A More Real-World Example: Filtering
+// Higher-order functions are great for reusable patterns like filtering, mapping, or retrying
+func filter(numbers []int, keep func(int) bool) []int {
+    var result []int
+    for _, n := range numbers {
+        if keep(n) {
+            result = append(result, n)
+        }
+    }
+    return result
+}
 
+func main() {
+    nums := []int{1, 2, 3, 4, 5, 6}
+
+    evens := filter(nums, func(n int) bool {
+        return n%2 == 0
+    })
+    fmt.Println(evens) // [2 4 6]
+
+    big := filter(nums, func(n int) bool {
+        return n > 4
+    })
+    fmt.Println(big) // [5 6]
+}
 
