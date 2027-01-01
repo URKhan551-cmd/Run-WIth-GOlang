@@ -140,3 +140,13 @@ func main() {
     fmt.Println(big) // [5 6]
 }
 
+// filter handles the loop. You just supply the rule for what to keep.
+
+
+// Think of it like this:
+
+// Normal function: "Give me data, I'll do work."
+
+// Higher-order function: "Give me data and the work to do, I'll do it in the right order."
+
+// That's why aggregate is powerful. You wrote the "combine three numbers" logic once, and you can reuse it with add, mul, subtract, max, or any future function you invent — as long as it matches func(int, int) int.
