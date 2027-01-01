@@ -20,3 +20,23 @@ func aggregate(a, b, c int, arithmetic func(int, int) int) int {
     secondResult := arithmetic(firstResult, c)
     return secondResult
 }
+sum := aggregate(2, 3, 4, add)
+// 1. firstResult = add(2, 3) = 5
+// 2. secondResult = add(5, 4) = 9
+
+product := aggregate(2, 3, 4, mul)
+// 1. firstResult = mul(2, 3) = 6
+// 2. secondResult = mul(6, 4) = 24
+
+// Assigning Functions to Variables
+// You don't have to pass add directly. You can store it first:
+func main() {
+    var op func(int, int) int
+
+    op = add
+    fmt.Println(op(10, 5)) // 15
+
+    op = mul
+    fmt.Println(op(10, 5)) // 50
+}
+
