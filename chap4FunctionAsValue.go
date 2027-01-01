@@ -40,3 +40,24 @@ func main() {
     fmt.Println(op(10, 5)) // 50
 }
 
+// here op is a variable its value is function
+
+
+// Anonymous Functions (Function Literals)
+// You don't even need a named function. You can create one on the spot:
+func main() {
+    // Subtract
+    diff := aggregate(10, 3, 2, func(x, y int) int {
+        return x - y
+    })
+    fmt.Println(diff) // (10 - 3) - 2 = 5
+
+    // Max
+    max := aggregate(2, 9, 4, func(x, y int) int {
+        if x > y {
+            return x
+        }
+        return y
+    })
+    fmt.Println(max) // 9
+}
