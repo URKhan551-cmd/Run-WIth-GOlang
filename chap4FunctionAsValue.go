@@ -97,3 +97,22 @@ func main() {
     fmt.Println(counter()) // 2
     fmt.Println(counter()) // 3
 }
+// count lives on even after makeCounter has finished, because the returned function still refers to it.
+
+
+// A Map of Functions
+// Because functions are values, you can put them in a map and pick one by name. This is a clean alternative to a long if/else or switch:
+func main() {
+    operations := map[string]func(int, int) int{
+        "add":      add,
+        "multiply": mul,
+        "subtract": func(x, y int) int { return x - y },
+    }
+
+    opName := "multiply"
+    result := operations[opName](6, 7)
+    fmt.Println(result) // 42
+}
+
+
+
